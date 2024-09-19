@@ -37,3 +37,4 @@ You can directly run "npx wdio run wdio.conf.js"
 
 ## Extra Notes
 
+1. Sorry because honestly I forgot to create the local git since the beginning, so I just start commit when the project was almost finished
