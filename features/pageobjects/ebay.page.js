@@ -11,29 +11,21 @@ class EbayPage extends Page {
 
     get btnShopByCategory() {
         return $('#gh-shop-a');
-    }
-
-    get btnCatCellphones() {
-        return $('//*[@id="gh-sbc"]/tbody/tr/td[1]/ul[2]/li[4]/a');
-    }    
-    
-    get btnLeftCategory() {
-        return $('//*[@id="s0-17-12_2-0-1[0]-0-0"]/ul/li[3]/a');
-    }
+    }  
     
     get btnAllFilters() {
         return $('*[aria-label="All Filters"]');
     }
 
-    get tabFilterCondition() {
+    get lblFilterCondition() {
         return $('#c3-mainPanel-condition.x-overlay-aspect');
     }
 
-    get labelConditionNew() {
+    get lblConditionNew() {
         return $('#c3-subPanel-LH_ItemCondition_New_cbx');
     }
 
-    get tabFilterPrice() {
+    get lblFilterPrice() {
         return $('#c3-mainPanel-price.x-overlay-aspect');
     }
 
@@ -45,7 +37,7 @@ class EbayPage extends Page {
         return $('*[aria-label="Maximum Value, US Dollar"]');
     }
 
-    get tabFilterLocation() {
+    get lblFilterLocation() {
         return $('#c3-mainPanel-location.x-overlay-aspect');
     }
 
@@ -61,15 +53,15 @@ class EbayPage extends Page {
         return $('*[aria-controls="s0-28-9-0-1[0]-0-1-6-9-4[0]-flyout"]');
     }
 
-    get appliedFiltersCondition() {
+    get lblAppliedFiltersCondition() {
         return $('//span[text()="Condition: New"]')
     }
 
-    get appliedFiltersPrice() {
+    get lblAppliedFiltersPrice() {
         return $('//span[text()="Price: Over $100,000.00"]')
     }
 
-    get appliedFiltersLocation() {
+    get lblAppliedFiltersLocation() {
         return $('//span[text()="Item Location: Asia"]')
     }
 
@@ -85,7 +77,7 @@ class EbayPage extends Page {
         return $('*[aria-label="Select a category for search"]')
     }
 
-    get labelCatComputer() {
+    get lblCatComputer() {
         return $('*[value="58058"]')
     }
 
@@ -103,9 +95,12 @@ class EbayPage extends Page {
 
     // SCENARIO 1
 
-     async openCategory() {
+     async tapShopByCategory() {
         await this.btnShopByCategory.click();
-        await this.btnCatCellphones.click();
+    }
+
+    async selectSubCategory() {
+        await this.btnSubCategory.click();
         await this.btnLeftCategory.click();
     }
 
@@ -115,18 +110,18 @@ class EbayPage extends Page {
     }
 
     async setFiltersByCondition() {
-        await this.tabFilterCondition.click();
-        await this.labelConditionNew.click();
+        await this.lblFilterCondition.click();
+        await this.lblConditionNew.click();
     }
 
     async setFiltersByPrice(priceStart, priceEnd) {
-        await this.tabFilterPrice.click();
+        await this.lblFilterPrice.click();
         await this.textBoxPriceStart.setValue(priceStart);
         await this.textBoxPriceEnd.setValue(priceEnd);
     }
 
     async setFiltersByLocation() {
-        await this.tabFilterLocation.click();
+        await this.lblFilterLocation.click();
         await this.radioLocationAsia.click();
     }
 
@@ -136,9 +131,9 @@ class EbayPage extends Page {
 
     async verifyFilters() {
         await this.btnFiltersApplied.click();
-        await this.appliedFiltersCondition.isExisting();
-        await this.appliedFiltersPrice.isExisting();
-        await this.appliedFiltersLocation.isExisting();
+        await this.lblAppliedFiltersCondition.isExisting();
+        await this.lblAppliedFiltersPrice.isExisting();
+        await this.lblAppliedFiltersLocation.isExisting();
     }
 
     async tapFirstProductFiltered() {
@@ -153,7 +148,7 @@ class EbayPage extends Page {
 
     async changeSearchCategory() {
         await this.listCategory.click();
-        await this.labelCatComputer.click();
+        await this.lblCatComputer.click();
     }
 
     async submitSearch() {

@@ -8,8 +8,20 @@ Given(/^I open ebay page$/, async () => {
     await EbayPage.open();
 });
 
-When(/^I select specific category$/, async () => {
-    await EbayPage.openCategory();
+When(/^I click Shop by Category$/, async () => {
+    await EbayPage.tapShopByCategory();
+});
+
+When(/^I select (.+) as category$/, async (category) => {
+    const btnCategory = `//a[@class="scnd" and contains(text(), "${category}")]`;
+    const element = $(btnCategory);
+    await element.click();
+});
+
+When(/^I select (.+) as subcategory$/, async (subCategory) => {
+    const btnSubCategory = `//a[@class="b-textlink b-textlink--parent" and contains(text(), "${subCategory}")]`;
+    const element = $(btnSubCategory);
+    await element.click();
 });
 
 When(/^I open All Filters$/, async () => {
@@ -33,13 +45,11 @@ When(/^I apply filters$/, async () => {
 });
 
 Then(/^I should see specific products with selected filters$/, async () => {
-    // Assuming this step should verify the presence of filtered products
-    // You might want to add some verification code here
     await EbayPage.verifyFilters();
+    await browser.keys('Escape'); //add sendKeys escape here to close pop up filter after verify filter
 });
 
 When(/^I tap a product from list shown$/, async () => {
-    await browser.keys('Escape');
     await EbayPage.tapFirstProductFiltered();
 });
 
@@ -61,10 +71,10 @@ When(/^I click first item in the list$/, async () => {
     await EbayPage.tapFirstProduct();
 });
 
-//GENERALLY USED
+//GENERALLY USED on both scenarios
 
 Then(/^I should see detail product (.+)$/, async (productKeyword) => {
-    const productAccessed = '//span[@class="ux-textspans ux-textspans--BOLD" and contains(text(), "${productKeyword}")]';
-    const element = await $(productAccessed);
+    const productAccessed = `//span[@class="ux-textspans ux-textspans--BOLD" and contains(text(), '${productKeyword}')]`;
+    const element = $(productAccessed);
     await element.isExisting();
 });
