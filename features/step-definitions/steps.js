@@ -1,5 +1,5 @@
 const { Given, When, Then } = require('@wdio/cucumber-framework');
-const { expect, $ } = require('@wdio/globals');
+const { expect, $, browser } = require('@wdio/globals');
 const EbayPage = require('../pageobjects/ebay.page');
 
 // SCENARIO 1
@@ -71,10 +71,23 @@ When(/^I click first item in the list$/, async () => {
     await EbayPage.tapFirstProduct();
 });
 
+When(/^I tap buy product$/, async () => {
+    browser.pause(2000);
+    await EbayPage.btnBuyProduct.isExisting();
+    await EbayPage.btnBuyProduct.click();
+    await EbayPage.btnGuestMode.isExisting();
+    await EbayPage.btnGuestMode.click();
+});
+
+When(/^I fill checkout form$/, async (firstName, lastName, firstAddress, secondAddress, city, state, postalCode, email, phoneNumber) => {
+    browser.pause(2000);
+    await EbayPage.fillCheckoutForm(firstName, lastName, firstAddress, secondAddress, city, state, postalCode, email, phoneNumber);
+});
+
 //GENERALLY USED on both scenarios
 
 Then(/^I should see detail product (.+)$/, async (productKeyword) => {
-    const productAccessed = `//span[@class="ux-textspans ux-textspans--BOLD" and contains(text(), '${productKeyword}')]`;
+    const productAccessed = `//span[@class="ux-textspans ux-textspans--BOLD" and contains(text(), "${productKeyword}")]`;
     const element = $(productAccessed);
     await element.isExisting();
 });

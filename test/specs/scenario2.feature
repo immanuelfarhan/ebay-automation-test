@@ -7,8 +7,10 @@ Feature: Access a Product via Search
     When I Change the Search category into specific category
     When I tap button Search
     When I click first item in the list
-    Then I should see detail product "<productKeyword>"
+    Then I should see detail product <productKeyword>
+    When I tap buy product
+    Then I fill checkout form <firstName> <lastName> <fistAddress> <secondAddress> <city> <state> <postalCode> <email> <phoneNumber>
 
-    Examples:
-      | searchKeyword   | productKeyword |
-      | Macbook         | Apple Macbook  |
+    Examples: 
+      | searchKeyword   | productKeyword | firstName  | lastName  | firstAddress   | secondAddress   | city    | state     | postalCode | email                    | phoneNumber   |
+      | Macbook         | Apple Macbook  | Immanuel   | Farhan    | Jalan Saikin  | Jalan Cilandak  | Jakarta | Indonesia | 16710      | immanuelfarhan@gmail.com | 085363658066  |

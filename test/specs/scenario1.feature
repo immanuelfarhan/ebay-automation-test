@@ -13,7 +13,7 @@ Feature: Access a Product via category after applying multiple filters
     When I apply filters
     Then I should see specific products with selected filters
     When I tap a product from list shown
-    Then I should see detail product "<productKeyword>"
+    Then I should see detail product <productKeyword>
 
     Examples:
       | category                  |  subCategory              | priceStart | priceEnd  | productKeyword |

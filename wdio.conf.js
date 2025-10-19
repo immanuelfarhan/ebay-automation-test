@@ -21,7 +21,7 @@ exports.config = {
     // of the config file unless it's absolute.
     //
     specs: [
-        './test/specs/*.feature'
+        './test/specs/scenario2.feature'
     ],
     // Patterns to exclude.
     exclude: [

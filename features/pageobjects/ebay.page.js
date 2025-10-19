@@ -88,6 +88,62 @@ class EbayPage extends Page {
     get lblFirstProductFiltered() {
         return $('//h3[@class="s-item__title" and contains(text(), "Samsung Galaxy")]')
     }
+
+    get lblItemSold() {
+        return $('//*[@id="qtyAvailability"]/span[2]')
+    }
+    
+    get btnBuyProduct() {
+        return $('//*[@id="binBtn_btn_1"]')
+    }
+
+    get btnGuestMode() {
+        return $('//span[@class="ux-call-to-action__text" and contains(text(), "Check out as guest")]')
+    }
+
+    get lblCheckOutPage() {
+        return $('//h1[@class="page-title page-title--not-injectable" and contains(text(), "Checkout")]')
+    }
+
+    get txtFieldGivenName() {
+        return $('*[aria-describedby="firstName-error firstName-accessorylabel"]');
+    }
+
+    get txtFieldFamily() {
+        return $('*[aria-describedby="lastName-accessorylabel"]');
+    }
+
+    get txtFieldFirstAddress() {
+        return $('*[aria-describedby="addressLine1-accessorylabel"]');
+    }
+
+    get txtFieldSecondAddress() {
+        return $('*[aria-describedby="addressLine2-accessorylabel"]');
+    }
+
+    get txtFieldCity() {
+        return $('*[aria-describedby="city-accessorylabel"]');
+    }
+
+    get txtFieldState() {
+        return $('*[aria-describedby="stateOrProvince-accessorylabel"]');
+    }
+
+    get txtFieldZIPCode() {
+        return $('*[aria-describedby="payment-logo postalCode-accessorylabel"]');
+    }
+    get txtFieldEmail() {
+        return $('*[aria-describedby="email-accessorylabel"]');
+    }
+
+    get txtFieldEmailConfirmation() {
+        return $('*[aria-describedby="emailConfirm-accessorylabel"]');
+    }
+
+    get txtFieldPhoneNumber() {
+        return $('*[aria-describedby="phoneNumber-accessory-label"]');
+    }
+
     /**
      * a method to encapsule automation code to interact with the page
      * e.g. to login using username and password
@@ -95,7 +151,7 @@ class EbayPage extends Page {
 
     // SCENARIO 1
 
-     async tapShopByCategory() {
+    async tapShopByCategory() {
         await this.btnShopByCategory.click();
     }
 
@@ -157,6 +213,52 @@ class EbayPage extends Page {
 
     async tapFirstProduct() {
         await this.firstProduct.click();
+    }
+
+    async tapGuestMode() {
+        await this.btnGuestMode.isExisting();
+        await this.btnGuestMode.click();
+    }
+
+    // async checkSoldQuantity() {
+    //     await this.lblItemSold.isExisting();
+    //     if (this.lblItemSold >= )
+    // }
+
+    async isOnCheckoutPage() {
+        await this.lblCheckOutPage.isExisting();
+    }
+
+    async fillCheckoutForm(firstName, lastName, firstAddress, secondAddress, city, state, postalCode, email, phoneNumber) {
+        //first name
+        await this.txtFieldGivenName.isExisting();
+        await this.txtFieldGivenName.setValue(firstName);
+        //last name
+        await this.txtFieldFamily.isExisting();
+        await this.txtFieldFamily.setValue(lastName);
+        //address1
+        await this.txtFieldFirstAddress.isExisting();
+        await this.txtFieldFirstAddress.setValue(firstAddress);
+        //address2
+        await this.txtFieldSecondAddress.isExisting();
+        await this.txtFieldSecondAddress.setValue(secondAddress);
+        //city
+        await this.txtFieldCity.isExisting();
+        await this.txtFieldCity.setValue(city);
+        //state
+        await this.txtFieldState.isExisting();
+        await this.txtFieldState.setValue(state);
+        //postal
+        await this.txtFieldZIPCode.isExisting();
+        await this.txtFieldZIPCode.setValue(postalCode);
+        //email
+        await this.txtFieldEmail.isExisting();
+        await this.txtFieldEmail.setValue(email);
+        await this.txtFieldEmailConfirmation.isExisting();
+        await this.txtFieldEmailConfirmation.setValue(email);
+        //phoneNumber
+        await this.txtFieldPhoneNumber.isExisting();
+        await this.txtFieldPhoneNumber.setValue(phoneNumber);
     }
 
     /**
